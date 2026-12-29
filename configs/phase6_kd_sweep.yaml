@@ -1,0 +1,11 @@
+base: kd_noms.yaml
+seeds: [42]
+jobs:
+  - tag: kd_lam025
+    sets: {kd_weight: 0.25}
+  - tag: kd_lam10
+    sets: {kd_weight: 1.0}
+  - tag: kd_temp1
+    sets: {kd_temp: 1.0}
+  - tag: kd_temp4
+    sets: {kd_temp: 4.0}

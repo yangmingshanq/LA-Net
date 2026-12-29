@@ -1,0 +1,7 @@
+base: baseline_mobilenet_ce.yaml
+seeds: [42]
+jobs:
+  - tag: base_densenet121_focal
+    sets: {model: densenet121, loss: focal, sampler: balanced, batch_size: 32}
+  - tag: resnet50_focal
+    sets: {model: resnet50, loss: focal, sampler: balanced, batch_size: 32}

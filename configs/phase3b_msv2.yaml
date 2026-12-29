@@ -1,0 +1,5 @@
+base: baseline_mobilenet_ce.yaml
+seeds: [42, 123, 2024]
+jobs:
+  - tag: msa_v2_focal
+    sets: {model: msa_net, backbone: mobilenetv3_large_100, attn: cbam, use_ms: true, ms_stage2: true, loss: focal, sampler: balanced}

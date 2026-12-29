@@ -1,0 +1,19 @@
+base: baseline_mobilenet_ce.yaml
+seeds: [42]
+jobs:
+  - tag: base_mobilenetv3_focal
+    sets: {loss: focal, sampler: balanced}
+  - tag: base_efficientnet_b0_focal
+    sets: {model: efficientnet_b0, loss: focal, sampler: balanced}
+  - tag: msa_focal_noms
+    sets: {model: msa_net, backbone: mobilenetv3_large_100, attn: cbam, use_ms: false, loss: focal, sampler: balanced}
+  - tag: msa_focal_noattn
+    sets: {model: msa_net, backbone: mobilenetv3_large_100, attn: none, use_ms: true, loss: focal, sampler: balanced}
+  - tag: msa_focal_se
+    sets: {model: msa_net, backbone: mobilenetv3_large_100, attn: se, use_ms: true, loss: focal, sampler: balanced}
+  - tag: msa_focal_eca
+    sets: {model: msa_net, backbone: mobilenetv3_large_100, attn: eca, use_ms: true, loss: focal, sampler: balanced}
+  - tag: msa_focal_pow05
+    sets: {model: msa_net, backbone: mobilenetv3_large_100, attn: cbam, use_ms: true, loss: focal, sampler: balanced, sampler_power: 0.5}
+  - tag: msa_focal_nosamp
+    sets: {model: msa_net, backbone: mobilenetv3_large_100, attn: cbam, use_ms: true, loss: focal, sampler: none}

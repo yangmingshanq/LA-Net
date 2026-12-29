@@ -1,0 +1,5 @@
+base: kd_noms.yaml
+seeds: [123, 2024, 7, 2025]
+jobs:
+  - tag: kd_temp4
+    sets: {kd_temp: 4.0}

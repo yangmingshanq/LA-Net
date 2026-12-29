@@ -1,0 +1,10 @@
+base: kd_best.yaml
+seeds:
+- 42
+- 123
+- 2024
+- 7
+- 2025
+jobs:
+- tag: kd_best
+  sets: {}

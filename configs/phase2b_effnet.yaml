@@ -1,0 +1,5 @@
+base: baseline_mobilenet_ce.yaml
+seeds: [123, 2024]
+jobs:
+  - tag: base_efficientnet_b0_ce
+    sets: {model: efficientnet_b0, batch_size: 32}

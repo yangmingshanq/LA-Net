@@ -1,0 +1,26 @@
+data_dir: data/ham10000
+split_dir: data/ham10000/splits
+out_dir: results
+tag: kd_noms
+model: msa_net
+backbone: mobilenetv3_large_100
+attn: cbam
+use_ms: false
+ms_channels: 128
+dropout: 0.2
+num_classes: 7
+pretrained: true
+img_size: 224
+batch_size: 64
+epochs: 24
+lr: 0.0001
+weight_decay: 0.0005
+loss: focal
+focal_gamma: 2.0
+sampler: balanced
+amp: true
+early_stop_patience: 6
+num_workers: 0
+kd_weight: 0.5
+kd_temp: 2.0
+seeds: [42, 123, 2024, 7, 2025]

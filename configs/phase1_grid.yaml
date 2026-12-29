@@ -1,0 +1,35 @@
+base: baseline_mobilenet_ce.yaml
+seeds: [42]
+jobs:
+  - tag: base_mobilenetv3_ce
+    sets: {}
+  - tag: msa_arch_ce            # MSA-Net architecture only (CE, no sampler)
+    sets: {model: msa_net, backbone: mobilenetv3_large_100, attn: cbam, use_ms: true, loss: ce, sampler: none}
+  - tag: msa_full               # full model (MS+FEM + CBAM + focal-CB + balanced sampler)
+    sets: {model: msa_net, backbone: mobilenetv3_large_100, attn: cbam, use_ms: true, loss: focal_cb, sampler: balanced}
+  - tag: base_resnet50_ce
+    sets: {model: resnet50}
+  - tag: base_densenet121_ce
+    sets: {model: densenet121}
+  - tag: base_efficientnet_b0_ce
+    sets: {model: efficientnet_b0}
+  - tag: base_mobilenetv3_small_ce
+    sets: {model: mobilenetv3_small_100}
+  - tag: msa_noms
+    sets: {model: msa_net, backbone: mobilenetv3_large_100, attn: cbam, use_ms: false, loss: focal_cb, sampler: balanced}
+  - tag: msa_noattn
+    sets: {model: msa_net, backbone: mobilenetv3_large_100, attn: none, use_ms: true, loss: focal_cb, sampler: balanced}
+  - tag: msa_se
+    sets: {model: msa_net, backbone: mobilenetv3_large_100, attn: se, use_ms: true, loss: focal_cb, sampler: balanced}
+  - tag: msa_eca
+    sets: {model: msa_net, backbone: mobilenetv3_large_100, attn: eca, use_ms: true, loss: focal_cb, sampler: balanced}
+  - tag: msa_focal
+    sets: {model: msa_net, backbone: mobilenetv3_large_100, attn: cbam, use_ms: true, loss: focal, sampler: balanced}
+  - tag: msa_cb
+    sets: {model: msa_net, backbone: mobilenetv3_large_100, attn: cbam, use_ms: true, loss: cb, sampler: balanced}
+  - tag: msa_la
+    sets: {model: msa_net, backbone: mobilenetv3_large_100, attn: cbam, use_ms: true, loss: la, sampler: balanced}
+  - tag: msa_nosampler
+    sets: {model: msa_net, backbone: mobilenetv3_large_100, attn: cbam, use_ms: true, loss: focal_cb, sampler: none}
+  - tag: resnet50_focal_cb
+    sets: {model: resnet50, loss: focal_cb, sampler: balanced}
